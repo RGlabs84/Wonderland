@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Wonderlan</AssemblyName>
+    <RootNamespace>Wonderlan</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- Prevent duplicate compile items -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+  <!-- Unity extra modules --> <Reference Include="UnityEngine.PhysicsModule"> <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/valheim_Data/Managed/UnityEngine.PhysicsModule.dll</HintPath> </Reference> <Reference Include="UnityEngine.IMGUIModule"> <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/valheim_Data/Managed/UnityEngine.IMGUIModule.dll</HintPath> </Reference>
+    <!-- BepInEx -->
+    <Reference Include="BepInEx">
+      <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/BepInEx/core/BepInEx.dll</HintPath>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/BepInEx/core/0Harmony.dll</HintPath>
+    </Reference>
+
+    <!-- Unity -->
+    <Reference Include="UnityEngine">
+      <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/valheim_Data/Managed/UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/valheim_Data/Managed/UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+
+    <!-- Valheim assemblies -->
+    <Reference Include="assembly_valheim">
+      <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/valheim_Data/Managed/assembly_valheim.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/valheim_Data/Managed/assembly_utils.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_guiutils">
+      <HintPath>/home/dadbox/.local/share/Steam/steamapps/common/Valheim/valheim_Data/Managed/assembly_guiutils.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Plugin.cs" />
+    <Compile Include="Subsystems/**/*.cs" />
+    <Compile Include="Utilities/**/*.cs" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Output inside project folder -->
+    <OutputPath>./Build/</OutputPath>
+  </PropertyGroup>
+
+</Project>
